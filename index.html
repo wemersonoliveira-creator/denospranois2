@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edital PNAB 001/2026 – Difusão Musical de Cariacica. Apoio financeiro pra sua música tocar pela cidade toda. Inscrições de 25/03 a 24/04/2026.">
+    <title>Edital PNAB 001/2026 • Difusão Musical • Cariacica</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500&amp;display=swap');
+       
+        :root {
+            --primary: #4A7043;
+            --light-green: #E8F0E5;
+        }
+       
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, transform, box-shadow;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 200ms;
+        }
+       
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+       
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+       
+        /* HERO - gradiente verde musgo */
+        .hero-bg {
+            background: linear-gradient(92deg, #4A7043 0%, #2E4F2E 100%);
+            animation: gradientShift 10s ease infinite;
+        }
+       
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+       
+        /* Ícones flutuantes - agora com controle mobile */
+        .music-note {
+            position: absolute;
+            font-size: 2.8rem;
+            color: #fff;
+            opacity: 0.25;
+            animation: floatNote 14s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+       
+        @keyframes floatNote {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(720deg); }
+        }
+       
+        /* Mobile: ícones menores e menos intensos */
+        @media (max-width: 768px) {
+            .music-note {
+                font-size: 1.8rem;
+                opacity: 0.18;
+            }
+            .hero-bg h1 {
+                font-size: 2.75rem !important;
+                line-height: 1.1 !important;
+            }
+            .hero-bg p {
+                font-size: 1.35rem !important;
+            }
+        }
+       
+        /* Cards dinâmicos */
+        .card-dynamic {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-dynamic:hover {
+            transform: scale(1.04);
+            box-shadow: 0 20px 25px -15px rgb(74 112 67);
+        }
+       
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background-color: #4A7043;
+        }
+        .nav-link:hover:after { width: 100%; }
+       
+        button:focus-visible,
+        a:focus-visible {
+            outline: 4px solid #4A7043;
+            outline-offset: 4px;
+            border-radius: 9999px;
+        }
+       
+        html { scroll-behavior: smooth; }
+       
+        /* Melhor espaçamento em mobile */
+        @media (max-width: 640px) {
+            .section-padding {
+                padding-top: 4rem !important;
+                padding-bottom: 4rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="tail-container bg-white text-[#112211]">
+    <!-- BOTÃO PDF (mantido) -->
+    <button onclick="window.print()"
+            class="fixed bottom-6 right-6 z-50 bg-[#4A7043] hover:bg-[#2E4F2E] text-white px-6 py-3.5 rounded-3xl shadow-2xl flex items-center gap-2 font-semibold text-base md:text-lg">
+        <i class="fa-solid fa-file-pdf"></i>
+        <span class="hidden sm:inline">SALVAR COMO PDF</span>
+    </button>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b shadow-sm sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-2 sm:gap-x-3">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 bg-[#4A7043] text-white rounded-3xl flex items-center justify-center text-2xl sm:text-3xl">🌿</div>
+                <div class="heading-font text-2xl sm:text-3xl font-semibold text-[#4A7043]">CARIACICA</div>
+                <span class="text-[10px] sm:text-xs font-bold bg-[#4A7043] text-white px-3 py-1 rounded-3xl">PNAB 001/2026</span>
+            </div>
+           
+            <!-- MENU DESKTOP -->
+            <div class="hidden md:flex items-center gap-x-6 text-sm font-medium">
+                <a href="#oque" class="nav-link">O que é?</a>
+                <a href="#quem" class="nav-link">Quem pode?</a>
+                <a href="#categorias" class="nav-link">Categorias</a>
+                <a href="#prazo" class="nav-link">Prazo</a>
+                <a href="#avaliacao" class="nav-link">Avaliação</a>
+                <a href="#atencoes" class="nav-link">Atenções</a>
+            </div>
+           
+            <div class="flex items-center gap-x-3">
+                <a href="#inscreva"
+                   class="px-6 sm:px-8 py-3 bg-[#4A7043] hover:bg-[#2E4F2E] text-white rounded-3xl font-semibold flex items-center gap-x-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span class="hidden xs:inline">Inscrever agora</span>
+                </a>
+               
+                <button onclick="toggleMobile()" class="md:hidden w-10 h-10 flex items-center justify-center text-3xl text-[#4A7043]">
+                    <i id="menuIcon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+       
+        <!-- MENU MOBILE -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white px-5 py-5 border-t text-base">
+            <a href="#oque" onclick="toggleMobile()" class="block py-3">O que é esse edital?</a>
+            <a href="#quem" onclick="toggleMobile()" class="block py-3">Quem pode participar?</a>
+            <a href="#categorias" onclick="toggleMobile()" class="block py-3">Categorias e valores</a>
+            <a href="#prazo" onclick="toggleMobile()" class="block py-3">Prazo de inscrição</a>
+            <a href="#avaliacao" onclick="toggleMobile()" class="block py-3">Como é avaliado?</a>
+            <a href="#atencoes" onclick="toggleMobile()" class="block py-3">Atenções importantes</a>
+        </div>
+    </nav>
+
+    <!-- HERO / CAPA (Layout 1) - total responsivo -->
+    <header id="hero" class="hero-bg text-white min-h-screen flex items-center relative overflow-hidden">
+        <div class="music-note" style="left: 8%; animation-delay: 0s;">🎵</div>
+        <div class="music-note" style="left: 22%; animation-delay: 1.8s;">🎸</div>
+        <div class="music-note" style="left: 37%; animation-delay: 3.5s;">🎤</div>
+        <div class="music-note" style="left: 53%; animation-delay: 0.8s;">🥁</div>
+        <div class="music-note" style="left: 68%; animation-delay: 4.2s;">🎹</div>
+        <div class="music-note" style="left: 83%; animation-delay: 2.5s;">🔥</div>
+       
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 relative z-10 pt-12 md:pt-0">
+            <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+                <div class="md:col-span-7">
+                    <div class="inline-flex items-center bg-white/20 backdrop-blur-3xl text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-3xl mb-6">
+                        INSCRIÇÕES ABERTAS
+                    </div>
+                    <h1 class="heading-font text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-none font-medium">
+                        EDITAL PNAB 001/2026<br>DIFUSÃO MUSICAL EM CARIACICA
+                    </h1>
+                    <p class="mt-6 text-xl sm:text-2xl md:text-3xl">Leve sua música para os palcos da cidade!</p>
+                   
+                    <div class="flex flex-wrap gap-4 mt-8 md:mt-12">
+                        <a href="#inscreva"
+                           class="px-7 sm:px-10 py-5 bg-white text-[#4A7043] hover:bg-[#E8F0E5] rounded-3xl text-lg sm:text-2xl font-semibold flex items-center gap-3">
+                            QUERO PARTICIPAR <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#oque"
+                           class="px-6 sm:px-8 py-5 border-2 border-white hover:bg-white hover:text-[#4A7043] rounded-3xl text-lg sm:text-2xl font-medium">
+                            ENTENDA EM 30 SEGUNDOS
+                        </a>
+                    </div>
+                   
+                    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> R$ 200 mil</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> 40 projetos</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Música ao vivo</div>
+                    </div>
+                </div>
+               
+                <!-- Visual mobile-friendly -->
+                <div class="md:col-span-5 flex justify-center relative mt-8 md:mt-0">
+                    <div class="text-[140px] sm:text-[180px] md:text-[260px] drop-shadow-2xl animate-[bounce_3s_infinite]">🎤</div>
+                    <div class="absolute top-8 right-4 sm:right-8 text-5xl sm:text-7xl rotate-12">🌿</div>
+                    <div class="absolute bottom-12 left-6 sm:left-10 text-5xl sm:text-6xl -rotate-12">🎸</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- O QUE É (Layout 2) -->
+    <section id="oque" class="section-padding py-16 sm:py-24 bg-[#E8F0E5]">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row gap-10 md:gap-16">
+                <div class="md:w-5/12">
+                    <span class="px-5 py-2 bg-[#4A7043] text-white text-xs font-bold rounded-3xl">01 • O QUE É</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 leading-none text-[#112211]">Apoio pra projetos de música circularem em eventos e espaços culturais da cidade.</h2>
+                </div>
+                <div class="md:w-7/12 text-lg sm:text-xl leading-relaxed text-[#112211]">
+                    <p>É uma oportunidade de apoio financeiro para quem faz música em Cariacica e quer circular com seu trabalho pela cidade. Faz parte da Política Nacional Aldir Blanc (PNAB). Serão 40 projetos (pode aumentar se sobrar dinheiro). Valor total: R$ 200 mil.</p>
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6 mt-10">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 card-dynamic text-center">
+                            <p class="text-4xl sm:text-5xl font-bold text-[#4A7043]">R$ 200 mil</p>
+                            <p class="text-xs sm:text-sm mt-2">Valor total do edital</p>
+                        </div>
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 card-dynamic text-center">
+                            <p class="text-4xl sm:text-5xl font-bold text-[#4A7043]">40 projetos</p>
+                            <p class="text-xs sm:text-sm mt-2">Vagas disponíveis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM PODE (Layout 3) -->
+    <section id="quem" class="section-padding py-16 sm:py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row gap-10 md:gap-16">
+                <div class="md:w-5/12">
+                    <span class="px-5 py-2 bg-[#4A7043] text-white text-xs font-bold rounded-3xl">02 • QUEM PODE?</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 leading-none">Artistas, duplas, grupos, bandas, MEIs, PJs e coletivos sem CNPJ de Cariacica.</h2>
+                </div>
+                <div class="md:w-7/12">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-[#E8F0E5] rounded-3xl p-6 sm:p-8 card-dynamic">
+                            <i class="fa-solid fa-check-circle text-4xl sm:text-5xl text-[#4A7043] mb-6"></i>
+                            <h3 class="text-2xl sm:text-3xl font-semibold">Pode participar</h3>
+                            <ul class="mt-6 space-y-4 text-base sm:text-lg">
+                                <li class="flex gap-3">👤 Pessoa física</li>
+                                <li class="flex gap-3">🏪 MEI</li>
+                                <li class="flex gap-3">🏢 Pessoa jurídica</li>
+                                <li class="flex gap-3">👥 Coletivo sem CNPJ (com representante)</li>
+                            </ul>
+                            <p class="mt-8 text-sm bg-white p-4 rounded-2xl">Mora ou atua em Cariacica há pelo menos 1 ano + inscrito no Portal Sou Cultura.</p>
+                        </div>
+                       
+                        <div class="bg-white border border-[#4A7043]/30 rounded-3xl p-6 sm:p-8 card-dynamic">
+                            <i class="fa-solid fa-xmark-circle text-4xl sm:text-5xl text-red-600 mb-6"></i>
+                            <h3 class="text-2xl sm:text-3xl font-semibold">Não pode participar</h3>
+                            <ul class="mt-6 space-y-4 text-base sm:text-lg">
+                                <li>Quem ajudou a construir ou avaliar o edital</li>
+                                <li>Parentes de servidores envolvidos</li>
+                                <li>Autoridades públicas listadas no edital</li>
+                                <li>Quem não está no Portal Sou Cultura</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIAS (Layout 4) -->
+    <section id="categorias" class="section-padding py-16 sm:py-24 bg-[#E8F0E5]">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <span class="px-5 py-2 bg-[#4A7043] text-white text-xs font-bold rounded-3xl">03 • CATEGORIAS</span>
+            <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 mb-8">Solo/Dupla – R$ 3 mil • Grupo até 5 – R$ 5 mil • Grupo acima de 5 – R$ 8 mil</h2>
+           
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-dynamic flex flex-col">
+                    <div class="text-6xl">🎤</div>
+                    <h4 class="text-2xl sm:text-3xl font-semibold mt-6">Solo / Dupla</h4>
+                    <div class="mt-auto text-5xl sm:text-6xl font-bold text-[#4A7043]">R$ 3.000</div>
+                </div>
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-dynamic flex flex-col">
+                    <div class="text-6xl">🎸</div>
+                    <h4 class="text-2xl sm:text-3xl font-semibold mt-6">Grupo / Banda até 5</h4>
+                    <div class="mt-auto text-5xl sm:text-6xl font-bold text-[#4A7043]">R$ 5.000</div>
+                </div>
+                <div class="bg-white rounded-3xl p-6 sm:p-10 card-dynamic flex flex-col">
+                    <div class="text-6xl">🥁</div>
+                    <h4 class="text-2xl sm:text-3xl font-semibold mt-6">Grupo / Banda +5</h4>
+                    <div class="mt-auto text-5xl sm:text-6xl font-bold text-[#4A7043]">R$ 8.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRAZO (Layout 5) -->
+    <section id="prazo" class="section-padding py-16 sm:py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
+                <div class="md:w-1/2">
+                    <span class="px-5 py-2 bg-[#4A7043] text-white text-xs font-bold rounded-3xl">04 • PRAZO</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4">Inscrições: 25/03 a 24/04 Até 16h do último dia</h2>
+                    <div class="mt-8 bg-[#E8F0E5] rounded-3xl p-8 text-center">
+                        <div class="text-4xl sm:text-5xl font-bold">25 MAR • 8h</div>
+                        <div class="my-4 text-3xl opacity-40">até</div>
+                        <div class="text-4xl sm:text-5xl font-bold text-[#4A7043]">24 ABR • 16h</div>
+                    </div>
+                </div>
+               
+                <!-- Countdown responsivo -->
+                <div class="md:w-1/2 w-full">
+                    <div id="countdown" class="grid grid-cols-4 gap-3 text-center">
+                        <div class="bg-[#4A7043] text-white rounded-3xl p-4 sm:p-6 card-dynamic">
+                            <div id="days" class="text-4xl sm:text-5xl font-bold">28</div>
+                            <div class="text-[10px] sm:text-xs tracking-widest mt-1">DIAS</div>
+                        </div>
+                        <div class="bg-[#4A7043] text-white rounded-3xl p-4 sm:p-6 card-dynamic">
+                            <div id="hours" class="text-4xl sm:text-5xl font-bold">12</div>
+                            <div class="text-[10px] sm:text-xs tracking-widest mt-1">HORAS</div>
+                        </div>
+                        <div class="bg-[#4A7043] text-white rounded-3xl p-4 sm:p-6 card-dynamic">
+                            <div id="minutes" class="text-4xl sm:text-5xl font-bold">45</div>
+                            <div class="text-[10px] sm:text-xs tracking-widest mt-1">MIN</div>
+                        </div>
+                        <div class="bg-[#4A7043] text-white rounded-3xl p-4 sm:p-6 card-dynamic">
+                            <div id="seconds" class="text-4xl sm:text-5xl font-bold">19</div>
+                            <div class="text-[10px] sm:text-xs tracking-widest mt-1">SEG</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE ENVIAR + VAGAS -->
+    <section class="section-padding py-16 sm:py-24 bg-[#E8F0E5]">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <div class="grid md:grid-cols-12 gap-10">
+                <div class="md:col-span-7">
+                    <h2 class="text-2xl sm:text-3xl font-semibold mb-6">📬 O que precisa enviar?</h2>
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-3xl flex gap-4 card-dynamic text-base">📝 Formulário + plano de trabalho</div>
+                        <div class="bg-white p-5 rounded-3xl flex gap-4 card-dynamic text-base">📄 Documentos da categoria</div>
+                        <div class="bg-white p-5 rounded-3xl flex gap-4 card-dynamic text-base">🪪 Autodeclaração de cota</div>
+                        <div class="bg-white p-5 rounded-3xl flex gap-4 card-dynamic text-base">👥 Declaração de representante</div>
+                        <div class="bg-white p-5 rounded-3xl flex gap-4 card-dynamic text-base">📸 Vídeos, fotos ou materiais extras</div>
+                    </div>
+                </div>
+                <div class="md:col-span-5 bg-white rounded-3xl p-8 flex flex-col justify-center">
+                    <h3 class="text-3xl font-semibold">40 vagas no total</h3>
+                    <p class="mt-3 text-lg">Cotas para pessoas negras, indígenas e com deficiência.</p>
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <span class="bg-[#E8F0E5] px-5 py-3 rounded-3xl text-sm">Pessoas negras</span>
+                        <span class="bg-[#E8F0E5] px-5 py-3 rounded-3xl text-sm">Pessoas indígenas</span>
+                        <span class="bg-[#E8F0E5] px-5 py-3 rounded-3xl text-sm">Pessoas com deficiência</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÃO (Layout 6) -->
+    <section id="avaliacao" class="section-padding py-16 sm:py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <span class="px-5 py-2 bg-[#4A7043] text-white text-xs font-bold rounded-3xl">05 • AVALIAÇÃO</span>
+            <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4 text-center">O projeto será analisado pela qualidade, relevância, impacto, orçamento, divulgação, ficha técnica e trajetória.</h2>
+           
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-4 mt-12">
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">🌟 Qualidade</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">❤️ Relevância</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">🤝 Impacto</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">💰 Orçamento</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">📢 Divulgação</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">📋 Ficha técnica</div>
+                <div class="card-dynamic bg-[#E8F0E5] p-5 rounded-3xl text-center text-sm sm:text-base">🏆 Trajetória</div>
+            </div>
+           
+            <div class="max-w-md mx-auto mt-12 bg-[#4A7043] text-white rounded-3xl p-8 text-center">
+                <p class="text-3xl">Nota máxima: 70 pontos</p>
+                <p class="mt-4 text-sm">Precisa de no mínimo 40 pontos e não pode tirar zero em nenhum critério.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALERTAS (Layout 7) -->
+    <section id="atencoes" class="section-padding py-16 sm:py-24 bg-[#4A7043] text-white">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6">
+            <div class="grid md:grid-cols-12 gap-10">
+                <div class="md:col-span-4">
+                    <span class="px-5 py-2 bg-white text-[#4A7043] text-xs font-bold rounded-3xl">06 • ATENÇÕES</span>
+                    <h2 class="heading-font text-3xl sm:text-4xl md:text-5xl mt-4">Só 1 projeto por proponente • Acessibilidade • Nota mínima 40 pontos</h2>
+                </div>
+                <div class="md:col-span-8 grid sm:grid-cols-2 gap-6">
+                    <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-7">🔒 1 projeto por artista</div>
+                    <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-7">♿ Projeto acessível</div>
+                    <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-7">📆 Até 12 meses para executar</div>
+                    <div class="bg-white/20 backdrop-blur-lg rounded-3xl p-7">📄 Habilitação documental depois</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="inscreva" class="py-16 sm:py-24 bg-[#E8F0E5]">
+        <div class="max-w-screen-2xl mx-auto px-5 sm:px-6 text-center">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl heading-font font-medium">Pronto pra fazer sua música circular por Cariacica?</h2>
+            <p class="text-xl sm:text-2xl mt-6">Acesse o Portal Sou Cultura agora!</p>
+            <a href="https://www.cariacica.es.gov.br/sou-cultura" target="_blank"
+               class="mt-10 inline-flex px-8 sm:px-16 py-6 bg-[#4A7043] hover:bg-[#2E4F2E] text-white rounded-3xl text-xl sm:text-3xl font-semibold items-center gap-3">
+                ACESSAR PORTAL SOU CULTURA <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#112211] text-white/80 py-10 text-center text-sm">
+        <div class="max-w-screen-2xl mx-auto px-5">
+            <p>Prefeitura de Cariacica • Secretaria de Cultura</p>
+            <p class="mt-2">Edital PNAB 001/2026 • Linguagem simples – Lei Nº 15.263/2025</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobile() {
+            const menu = document.getElementById('mobileMenu')
+            const icon = document.getElementById('menuIcon')
+            menu.classList.toggle('hidden')
+            icon.classList.toggle('fa-bars')
+            icon.classList.toggle('fa-xmark')
+        }
+       
+        function startCountdown() {
+            const target = new Date('2026-04-24T16:00:00').getTime()
+            setInterval(() => {
+                const now = new Date().getTime()
+                const diff = target - now
+                if (diff < 0) return
+                document.getElementById('days').textContent = String(Math.floor(diff / (1000*60*60*24))).padStart(2, '0')
+                document.getElementById('hours').textContent = String(Math.floor((diff % (1000*60*60*24)) / (1000*60*60))).padStart(2, '0')
+                document.getElementById('minutes').textContent = String(Math.floor((diff % (1000*60*60)) / (1000*60))).padStart(2, '0')
+                document.getElementById('seconds').textContent = String(Math.floor((diff % (1000*60)) / 1000)).padStart(2, '0')
+            }, 1000)
+        }
+       
+        window.onload = function() {
+            startCountdown()
+            console.log('%c🌿 Site recriado com a nova estrutura verde – 100% responsivo, sem "No glyph" e pronto para celular e computador!', 'color:#4A7043; font-size:14px')
+        }
+    </script>
+</body>
+</html>
